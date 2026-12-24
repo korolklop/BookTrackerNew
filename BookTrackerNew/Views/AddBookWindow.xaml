@@ -1,0 +1,76 @@
+﻿<Window x:Class="BookTrackerNew.Views.AddBookWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Добавить книгу"
+        Height="620"
+        Width="480"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize"
+        Background="#F4F5F7">
+
+    <Grid Margin="28">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Text="Новая книга"
+                   FontSize="25"
+                   FontWeight="Bold"
+                   Foreground="#202633"
+                   Margin="0,0,0,22"/>
+
+        <StackPanel Grid.Row="1">
+            <TextBlock Text="Название книги"/>
+            <TextBox x:Name="TitleBox" Height="36" Margin="0,5,0,14"
+                     Padding="8"/>
+
+            <TextBlock Text="Автор"/>
+            <TextBox x:Name="AuthorBox" Height="36" Margin="0,5,0,14"
+                     Padding="8"/>
+
+            <TextBlock Text="Жанр"/>
+            <TextBox x:Name="GenreBox" Height="36" Margin="0,5,0,14"
+                     Padding="8"/>
+
+            <TextBlock Text="Год издания"/>
+            <TextBox x:Name="YearBox" Height="36" Margin="0,5,0,14"
+                     Padding="8"/>
+
+            <TextBlock Text="Количество страниц"/>
+            <TextBox x:Name="PagesBox" Height="36" Margin="0,5,0,14"
+                     Padding="8"/>
+
+            <TextBlock Text="Статус"/>
+            <ComboBox x:Name="StatusBox"
+                      Height="36"
+                      Margin="0,5,0,0"
+                      SelectedIndex="0">
+                <ComboBoxItem Content="Хочу прочитать"/>
+                <ComboBoxItem Content="Читаю"/>
+                <ComboBoxItem Content="Прочитано"/>
+                <ComboBoxItem Content="Брошено"/>
+            </ComboBox>
+        </StackPanel>
+
+        <StackPanel Grid.Row="2"
+                    Orientation="Horizontal"
+                    HorizontalAlignment="Right"
+                    Margin="0,20,0,0">
+
+            <Button Content="Отмена"
+                    Width="100"
+                    Height="38"
+                    Margin="0,0,10,0"
+                    IsCancel="True"/>
+
+            <Button Content="Сохранить"
+                    Width="120"
+                    Height="38"
+                    Background="#354257"
+                    Foreground="White"
+                    Click="SaveButton_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>

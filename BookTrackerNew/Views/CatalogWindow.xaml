@@ -1,0 +1,336 @@
+﻿<Window x:Class="BookTrackerNew.Views.CatalogWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="BookTracker — Каталог"
+        Height="850"
+        Width="1400"
+        MinHeight="700"
+        MinWidth="1050"
+        WindowStartupLocation="CenterScreen"
+        Background="#11111B"
+        Foreground="#F4F0FF">
+
+    <Window.Resources>
+
+        <Style x:Key="NavButton" TargetType="Button">
+            <Setter Property="Height" Value="52"/>
+            <Setter Property="Margin" Value="0,4"/>
+            <Setter Property="Padding" Value="16,0"/>
+            <Setter Property="HorizontalContentAlignment" Value="Left"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="#B9B3D2"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="FontSize" Value="15"/>
+            <Setter Property="Cursor" Value="Hand"/>
+        </Style>
+
+        <Style x:Key="SearchStyle" TargetType="TextBox">
+            <Setter Property="Height" Value="52"/>
+            <Setter Property="Padding" Value="18,0"/>
+            <Setter Property="FontSize" Value="15"/>
+            <Setter Property="Foreground" Value="#F4F0FF"/>
+            <Setter Property="Background" Value="#242236"/>
+            <Setter Property="BorderBrush" Value="#39344F"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+        </Style>
+
+    </Window.Resources>
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="250"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- Боковая панель -->
+        <Border Grid.Column="0"
+                Background="#191827">
+
+            <Grid Margin="20">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <StackPanel>
+                    <StackPanel Orientation="Horizontal"
+                                Margin="5,10,0,55">
+                        <TextBlock Text="📑"
+                                   FontSize="30"
+                                   Foreground="#A78BFA"
+                                   Margin="0,0,12,0"/>
+
+                        <TextBlock Text="BookTracker"
+                                   FontSize="23"
+                                   FontWeight="Bold"
+                                   Foreground="#F4F0FF"
+                                   VerticalAlignment="Center"/>
+                    </StackPanel>
+
+                    <TextBlock Text="МЕНЮ"
+                               Foreground="#77718F"
+                               FontSize="11"
+                               FontWeight="Bold"
+                               Margin="12,0,0,12"/>
+
+                    <Button Style="{StaticResource NavButton}"
+                            Content="⌂    Главная"/>
+
+                    <Border Background="#5738A9"
+                            CornerRadius="10"
+                            Height="52"
+                            Margin="0,4">
+                        <TextBlock Text="⌕    Каталог"
+                                   FontSize="15"
+                                   FontWeight="SemiBold"
+                                   Foreground="White"
+                                   VerticalAlignment="Center"
+                                   Margin="16,0"/>
+                    </Border>
+
+                    <Button Style="{StaticResource NavButton}"
+                            Content="♡    Избранное"/>
+
+                    <Button Style="{StaticResource NavButton}"
+                            Content="▥    Статистика"/>
+
+                    <Button Style="{StaticResource NavButton}"
+                            Content="⚙    Настройки"/>
+                </StackPanel>
+
+                <StackPanel Grid.Row="2"
+                            HorizontalAlignment="Center"
+                            Margin="0,0,0,15">
+                    <TextBlock Text="📖"
+                               FontSize="65"
+                               HorizontalAlignment="Center"
+                               Margin="0,0,0,15"/>
+
+                    <TextBlock Text="Читай. Сохраняй."
+                               Foreground="#AAA3C7"
+                               FontSize="14"
+                               HorizontalAlignment="Center"/>
+
+                    <TextBlock Text="Открывай новое."
+                               Foreground="#AAA3C7"
+                               FontSize="14"
+                               HorizontalAlignment="Center"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Основная область -->
+        <Grid Grid.Column="1"
+              Margin="34,30,34,24">
+
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <!-- Заголовок -->
+            <StackPanel Orientation="Horizontal"
+                        Margin="0,5,0,25">
+
+                <TextBlock Text="📚"
+                           FontSize="43"
+                           Foreground="#A78BFA"
+                           Margin="0,0,18,0"/>
+
+                <StackPanel VerticalAlignment="Center">
+                    <TextBlock Text="Каталог книг"
+                               FontSize="35"
+                               FontWeight="Bold"
+                               Foreground="#F4F0FF"/>
+
+                    <TextBlock Text="Найди следующую книгу для чтения"
+                               FontSize="14"
+                               Foreground="#AAA3C7"
+                               Margin="0,4,0,0"/>
+                </StackPanel>
+            </StackPanel>
+
+            <!-- Поиск и фильтры -->
+            <Grid Grid.Row="1"
+                  Margin="0,0,0,25">
+
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="170"/>
+                    <ColumnDefinition Width="150"/>
+                </Grid.ColumnDefinitions>
+
+                <TextBox x:Name="SearchBox"
+                         Style="{StaticResource SearchStyle}"
+                         Margin="0,0,16,0"
+                         ToolTip="Поиск по названию или автору"/>
+
+                <Border Grid.Column="1"
+                        Background="#242236"
+                        BorderBrush="#39344F"
+                        BorderThickness="1"
+                        CornerRadius="10"
+                        Margin="0,0,12,0">
+                    <TextBlock Text="▦   Все жанры   ⌄"
+                               Foreground="#D8D1EF"
+                               FontSize="14"
+                               VerticalAlignment="Center"
+                               HorizontalAlignment="Center"/>
+                </Border>
+
+                <Border Grid.Column="2"
+                        Background="#242236"
+                        BorderBrush="#39344F"
+                        BorderThickness="1"
+                        CornerRadius="10">
+                    <TextBlock Text="▣   Все годы   ⌄"
+                               Foreground="#D8D1EF"
+                               FontSize="14"
+                               VerticalAlignment="Center"
+                               HorizontalAlignment="Center"/>
+                </Border>
+            </Grid>
+
+            <!-- Каталог -->
+
+            <Border Grid.Row="2"
+        Background="#191827"
+        CornerRadius="16"
+        Padding="20">
+
+                <ScrollViewer VerticalScrollBarVisibility="Auto"
+                  HorizontalScrollBarVisibility="Disabled">
+
+                    <ItemsControl x:Name="BooksPanel">
+
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <WrapPanel Orientation="Horizontal"
+                               HorizontalAlignment="Left"/>
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border Width="470"
+                            Height="275"
+                            Background="#242236"
+                            BorderBrush="#39344F"
+                            BorderThickness="1"
+                            CornerRadius="15"
+                            Padding="18"
+                            Margin="0,0,22,22">
+
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="145"/>
+                                            <ColumnDefinition Width="*"/>
+                                        </Grid.ColumnDefinitions>
+
+                                        <!-- Обложка -->
+                                        <Border Grid.Column="0"
+                                    Background="#302B48"
+                                    CornerRadius="9"
+                                    ClipToBounds="True">
+
+                                            <Grid>
+                                                <Image Source="{Binding Thumbnail}"
+                                           Stretch="UniformToFill"/>
+
+                                                <TextBlock Text="📖"
+                                               FontSize="45"
+                                               HorizontalAlignment="Center"
+                                               VerticalAlignment="Center"
+                                               Opacity="0.5"/>
+                                            </Grid>
+                                        </Border>
+
+                                        <!-- Информация -->
+                                        <Grid Grid.Column="1"
+                                  Margin="18,0,0,0">
+
+                                            <Grid.RowDefinitions>
+                                                <RowDefinition Height="Auto"/>
+                                                <RowDefinition Height="*"/>
+                                                <RowDefinition Height="Auto"/>
+                                            </Grid.RowDefinitions>
+
+                                            <Grid>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*"/>
+                                                    <ColumnDefinition Width="Auto"/>
+                                                </Grid.ColumnDefinitions>
+
+                                                <TextBlock Text="{Binding Title}"
+                                               FontSize="19"
+                                               FontWeight="Bold"
+                                               Foreground="#F4F0FF"
+                                               TextWrapping="Wrap"
+                                               MaxHeight="58"/>
+
+                                                <TextBlock Grid.Column="1"
+                                               Text="♡"
+                                               FontSize="28"
+                                               Foreground="#AAA3C7"
+                                               Margin="8,0,0,0"
+                                               VerticalAlignment="Top"/>
+                                            </Grid>
+
+                                            <StackPanel Grid.Row="1"
+                                            Margin="0,12,0,0">
+
+                                                <TextBlock Text="{Binding Author}"
+                                               FontSize="15"
+                                               Foreground="#AAA3C7"
+                                               TextWrapping="Wrap"/>
+
+                                                <Border Background="#30254C"
+                                            BorderBrush="#6945B8"
+                                            BorderThickness="1"
+                                            CornerRadius="15"
+                                            Padding="10,4"
+                                            HorizontalAlignment="Left"
+                                            Margin="0,18,0,8">
+
+                                                    <TextBlock Text="{Binding Genre}"
+                                                   Foreground="#D6C2FF"
+                                                   FontSize="12"/>
+                                                </Border>
+
+                                                <TextBlock Text="{Binding Year}"
+                                               Foreground="#AAA3C7"
+                                               FontSize="14"/>
+                                            </StackPanel>
+
+                                            <Border Grid.Row="2"
+                                        Background="#6844C2"
+                                        CornerRadius="9"
+                                        Height="43">
+
+                                                <TextBlock Text="Добавить в библиотеку"
+                                               Foreground="White"
+                                               FontSize="14"
+                                               FontWeight="SemiBold"
+                                               HorizontalAlignment="Center"
+                                               VerticalAlignment="Center"/>
+                                            </Border>
+
+                                        </Grid>
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+
+                    </ItemsControl>
+
+                </ScrollViewer>
+            </Border>
+
+
+        </Grid>
+    </Grid>
+</Window>

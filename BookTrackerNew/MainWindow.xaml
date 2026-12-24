@@ -1,0 +1,136 @@
+﻿<Window x:Class="BookTrackerNew.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="BookTracker"
+        Width="1400"
+        Height="850"
+        MinWidth="1100"
+        MinHeight="700"
+        WindowStartupLocation="CenterScreen"
+        Background="#11111B">
+
+    <Window.Resources>
+        <Style x:Key="NavButton" TargetType="Button">
+            <Setter Property="Foreground" Value="#AAA3C7"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="FontSize" Value="15"/>
+            <Setter Property="FontWeight" Value="Medium"/>
+            <Setter Property="Height" Value="48"/>
+            <Setter Property="HorizontalContentAlignment" Value="Left"/>
+            <Setter Property="Padding" Value="18,0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="ButtonBorder"
+                                Background="{TemplateBinding Background}"
+                                CornerRadius="10"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="ButtonBorder"
+                                        Property="Background"
+                                        Value="#302B48"/>
+                                <Setter Property="Foreground"
+                                        Value="#F4F0FF"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="250"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- Боковая панель -->
+        <Border Grid.Column="0" Background="#191827">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <!-- Логотип -->
+                <StackPanel Grid.Row="0" Margin="25,30,20,35">
+                    <TextBlock Text="📚  BookTracker"
+                               Foreground="#F4F0FF"
+                               FontSize="23"
+                               FontWeight="Bold"/>
+                    <TextBlock Text="ТВОЯ ЛИЧНАЯ БИБЛИОТЕКА"
+                                Foreground="#77718F"
+                                FontSize="10"
+                                Margin="3,8,0,0"
+                                FontWeight="SemiBold"/>
+                </StackPanel>
+
+                <!-- Навигация -->
+                <StackPanel Grid.Row="1" Margin="15,0">
+                    <TextBlock Text="МЕНЮ"
+                               Foreground="#77718F"
+                               FontSize="11"
+                               FontWeight="Bold"
+                               Margin="12,0,0,12"/>
+
+                    <Button Style="{StaticResource NavButton}"
+                            Content="⌂    Главная"
+                            Click="Library_Click"/>
+
+                    <Button Style="{StaticResource NavButton}"
+                            Content="▤    Каталог"
+                            Click="Catalog_Click"
+                            Margin="0,5,0,0"/>
+
+                    <Button Style="{StaticResource NavButton}"
+                            Content="♡    Избранное"
+                            Click="Favorites_Click"
+                            Margin="0,5,0,0"/>
+
+                    <Button Style="{StaticResource NavButton}"
+                            Content="▥    Статистика"
+                            Click="Statistics_Click"
+                            Margin="0,5,0,0"/>
+
+                    <Button Style="{StaticResource NavButton}"
+                            Content="⚙    Настройки"
+                            Click="Settings_Click"
+                            Margin="0,5,0,0"/>
+                </StackPanel>
+
+                <!-- Нижний блок -->
+                <Border Grid.Row="2"
+                        Margin="18"
+                        Padding="15"
+                        Background="#242236"
+                        CornerRadius="14">
+                    <StackPanel>
+                        <TextBlock Text="📖"
+                                   FontSize="32"
+                                   Margin="0,0,0,10"/>
+                        <TextBlock Text="Читай. Сохраняй."
+                                   Foreground="#F4F0FF"
+                                   FontSize="14"
+                                   FontWeight="SemiBold"/>
+                        <TextBlock Text="Открывай новое."
+                                   Foreground="#A78BFA"
+                                   FontSize="14"
+                                   FontWeight="SemiBold"/>
+                    </StackPanel>
+                </Border>
+            </Grid>
+        </Border>
+
+        <!-- Центральная область -->
+        <Grid Grid.Column="1" Margin="30">
+            <ContentControl x:Name="MainContent"/>
+        </Grid>
+    </Grid>
+</Window>
