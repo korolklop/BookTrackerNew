@@ -16,7 +16,7 @@ namespace BookTrackerNew
         private readonly CatalogView _catalogView;
         private readonly FavoritesView _favoritesView;
         private readonly StatisticsView _statisticsView;
-        private readonly SettingsView _settingsView;
+        
 
         public MainWindow(
             MainViewModel viewModel,
@@ -30,8 +30,8 @@ namespace BookTrackerNew
             _libraryView = new LibraryView(_viewModel);
             _catalogView = new CatalogView(_catalogService, _viewModel);
             _favoritesView = new FavoritesView(_viewModel);
-            _statisticsView = new StatisticsView();
-            _settingsView = new SettingsView();
+            _statisticsView = new StatisticsView(_viewModel);
+            
 
             MainContent.Content = _libraryView;
 
@@ -59,12 +59,10 @@ namespace BookTrackerNew
 
         private void Statistics_Click(object sender, RoutedEventArgs e)
         {
+            _statisticsView.Refresh();
             MainContent.Content = _statisticsView;
         }
 
-        private void Settings_Click(object sender, RoutedEventArgs e)
-        {
-            MainContent.Content = _settingsView;
-        }
+        
     }
 }

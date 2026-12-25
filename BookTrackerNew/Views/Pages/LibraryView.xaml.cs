@@ -3,6 +3,8 @@ using System.Windows;
 using System.Windows.Controls;
 using BookTracker.Models;
 using BookTrackerNew.ViewModels;
+using System.Windows.Input;
+using System.Windows.Media;
 
 namespace BookTrackerNew.Views.Pages
 {
@@ -84,6 +86,32 @@ namespace BookTrackerNew.Views.Pages
                 {
                     await _viewModel.DeleteBookAsync(book);
                 }
+            }
+        }
+        private void BookCard_MouseLeftButtonDown(
+    object sender,
+    MouseButtonEventArgs e)
+        {
+            if (e.ClickCount != 2)
+                return;
+
+            // Не открываем подробности при двойном нажатии на кнопки.
+            DependencyObject? current = e.OriginalSource as DependencyObject;
+
+            while (current != null && current is not Button)
+                current = VisualTreeHelper.GetParent(current);
+
+            if (current is Button)
+                return;
+
+            if (sender is Border border && border.DataContext is Book book)
+            {
+                var window = new BookDetailsWindow(book, _viewModel)
+                {
+                    Owner = Window.GetWindow(this)
+                };
+
+                window.ShowDialog();
             }
         }
     }

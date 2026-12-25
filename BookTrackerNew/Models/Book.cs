@@ -18,7 +18,8 @@ namespace BookTracker.Models
 
         [MaxLength(100)]
         public string Genre { get; set; } = string.Empty;
-
+        public string DisplayGenre =>
+    string.IsNullOrWhiteSpace(Genre) ? "Не указан" : Genre;
         public int? Year { get; set; }
 
         public int? Pages { get; set; }

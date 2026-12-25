@@ -99,10 +99,7 @@
                             Click="Statistics_Click"
                             Margin="0,5,0,0"/>
 
-                    <Button Style="{StaticResource NavButton}"
-                            Content="⚙    Настройки"
-                            Click="Settings_Click"
-                            Margin="0,5,0,0"/>
+                    
                 </StackPanel>
 
                 <!-- Нижний блок -->
